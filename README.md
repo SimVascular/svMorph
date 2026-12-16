@@ -593,29 +593,28 @@ with a Ryzen 9 9950X3D.
 
 One deployment step with the stent in contact (ms):
 
-| GPU | Surface points | Near the stent | JAX (CPU) | Warp (CUDA) | Speed-up |
-|---|---:|---:|---:|---:|---:|
-| RTX 3060 | 12,997 | 31% | 3.92 | 0.25 | 16× |
-| RTX 3060 | 200,070 | 30% | 31.6 | 2.29 | 14× |
-| RTX 3060 | 999,844 | 30% | 235 | 10.1 | 23× |
-| RTX 5090 | 12,997 | 31% | 2.01 | 0.09 | 22× |
-| RTX 5090 | 200,070 | 30% | 12.8 | 0.41 | 31× |
-| RTX 5090 | 999,844 | 30% | 91.6 | 1.40 | 65× |
+| GPU | CPU | Surface points | Near the stent | JAX (CPU) | Warp (CUDA) | Speed-up |
+|---|---|---:|---:|---:|---:|---:|
+| RTX 3060 | Ryzen 9 5900X | 12,997 | 31% | 3.92 | 0.25 | 16× |
+| RTX 3060 | Ryzen 9 5900X | 200,070 | 30% | 31.6 | 2.29 | 14× |
+| RTX 3060 | Ryzen 9 5900X | 999,844 | 30% | 235 | 10.1 | 23× |
+| RTX 5090 | Ryzen 9 9950X3D | 12,997 | 31% | 2.01 | 0.09 | 22× |
+| RTX 5090 | Ryzen 9 9950X3D | 200,070 | 30% | 12.8 | 0.41 | 31× |
+| RTX 5090 | Ryzen 9 9950X3D | 999,844 | 30% | 91.6 | 1.40 | 65× |
 
 A whole deployment of 35 steps (ms):
 
-| GPU | Surface points | Near the stent | JAX (CPU) | Warp (CUDA) | Speed-up |
-|---|---:|---:|---:|---:|---:|
-| RTX 3060 | 12,997 | 31% | 102 | 2.8 | 37× |
-| RTX 3060 | 200,070 | 30% | 776 | 14.2 | 54× |
-| RTX 3060 | 999,844 | 30% | 5,915 | 60.1 | 98× |
-| RTX 5090 | 12,997 | 31% | 39.3 | 1.5 | 26× |
-| RTX 5090 | 200,070 | 30% | 309 | 4.1 | 76× |
-| RTX 5090 | 999,844 | 30% | 2,243 | 11.9 | 189× |
+| GPU | CPU | Surface points | Near the stent | JAX (CPU) | Warp (CUDA) | Speed-up |
+|---|---|---:|---:|---:|---:|---:|
+| RTX 3060 | Ryzen 9 5900X | 12,997 | 31% | 102 | 2.8 | 37× |
+| RTX 3060 | Ryzen 9 5900X | 200,070 | 30% | 776 | 14.2 | 54× |
+| RTX 3060 | Ryzen 9 5900X | 999,844 | 30% | 5,915 | 60.1 | 98× |
+| RTX 5090 | Ryzen 9 9950X3D | 12,997 | 31% | 39.3 | 1.5 | 26× |
+| RTX 5090 | Ryzen 9 9950X3D | 200,070 | 30% | 309 | 4.1 | 76× |
+| RTX 5090 | Ryzen 9 9950X3D | 999,844 | 30% | 2,243 | 11.9 | 189× |
 
-Each speed-up is against JAX on that machine's own CPU, and the three CPUs differ (a
-Ryzen 7 5800X3D with the RTX 3080, a Ryzen 9 5900X with the RTX 3060, a Ryzen 9 9950X3D
-with the RTX 5090), so compare the GPUs by the Warp column rather than by the speed-ups.
+Each speed-up is against JAX on that machine's own CPU, and the three CPUs differ, so
+compare the GPUs by the Warp column rather than by the speed-ups.
 On both machines the full test suite passed, including its 51 CUDA cases, and on the
 200,070-point tube the geometry deployed by Warp differed from JAX's by at most
 1.9 × 10<sup>-6</sup> cm (largest displacement 0.164 cm, 35 steps on both backends).
@@ -655,8 +654,6 @@ python benchmarks/stent_benchmark.py --mesh surface.vtp --cline centerline.vtp -
 - **Testing.**  Continuous integration runs the Warp kernels on Warp's CPU device, since
   hosted runners have no GPU; the CUDA results above come from running the same test suite
   and benchmark locally.
-
-The Warp backend builds on a prototype contributed by [Andras Lasso](https://github.com/lassoan).
 
 ---
 
