@@ -588,7 +588,8 @@ small part of a frame, and the frame rate is set by rendering.
 
 **On other GPUs.**  The synthetic tubes, measured with the same script on two Linux
 machines (`warp-lang` 1.20.1, JAX 0.12.1 on the CPU), compilation excluded: a GeForce
-RTX 3060 (Ampere, sm_86) and a GeForce RTX 5090 (Blackwell, sm_120).
+RTX 3060 (Ampere, sm_86) with a Ryzen 9 5900X, and a GeForce RTX 5090 (Blackwell, sm_120)
+with a Ryzen 9 9950X3D.
 
 One deployment step with the stent in contact (ms):
 
@@ -612,8 +613,9 @@ A whole deployment of 35 steps (ms):
 | RTX 5090 | 200,070 | 30% | 309 | 4.1 | 76× |
 | RTX 5090 | 999,844 | 30% | 2,243 | 11.9 | 189× |
 
-Each speed-up is against JAX on that machine's own CPU, and the three machines have
-different CPUs, so compare the GPUs by the Warp column rather than by the speed-ups.
+Each speed-up is against JAX on that machine's own CPU, and the three CPUs differ (a
+Ryzen 7 5800X3D with the RTX 3080, a Ryzen 9 5900X with the RTX 3060, a Ryzen 9 9950X3D
+with the RTX 5090), so compare the GPUs by the Warp column rather than by the speed-ups.
 On both machines the full test suite passed, including its 51 CUDA cases, and on the
 200,070-point tube the geometry deployed by Warp differed from JAX's by at most
 1.9 × 10<sup>-6</sup> cm (largest displacement 0.164 cm, 35 steps on both backends).
